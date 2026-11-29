@@ -1,162 +1,64 @@
-<!DOCTYPE html><!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html>
+<html>
 <head>
-<meta name="google-site-verification" content="IuPjRwYyMC43QEk5F_LHbmRXKkDz_NH7aPkWJnQAjyo" />
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Zed Market - Shop Zambia</title>
+<title>Zed Market - Zambia's Marketplace</title>
 <style>
-*{box-sizing:border-box;font-family:Arial,sans-serif}
-body{margin:0;background:#f4f4f4}
-header{background:#008000;color:white;padding:15px;text-align:center;position:sticky;top:0;z-index:10}
-header h1{margin:0;font-size:26px}
-.search{padding:12px}
-.search input{width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;font-size:16px}
-.cats{display:flex;gap:8px;overflow-x:auto;padding:0 12px 10px}
-.cats button{white-space:nowrap;padding:8px 14px;border:none;border-radius:20px;background:white;cursor:pointer}
-.cats button.active{background:#008000;color:white}
-.card{background:white;margin:0 12px 12px;border-radius:12px;overflow:hidden;box-shadow:0 2px 6px rgba(0,0,0,0.1)}
+body{font-family:Arial,sans-serif;margin:0;background:#f5f5f5}
+header{background:#111;color:white;padding:20px;text-align:center}
+header h1{margin:0}
+header p{margin:5px 0;color:#ccc}
+.search{padding:15px;text-align:center}
+.search input{width:90%;max-width:400px;padding:12px;border-radius:10px;border:1px solid #ddd;font-size:16px}
+.cats{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:0 10px}
+.cats button{padding:10px 15px;border:none;border-radius:20px;background:white;cursor:pointer;font-weight:bold}
+.cats button.active{background:#111;color:white}
+.grid{padding:15px;display:grid;gap:15px}
+.card{background:white;border-radius:15px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,0.1)}
 .card img{width:100%;height:180px;object-fit:cover}
-.card-body{padding:12px}
-.badge{background:#ffcc00;padding:3px 8px;border-radius:10px;font-size:11px}
-.btn{width:100%;padding:12px;border:none;border-radius:8px;font-size:16px;cursor:pointer;margin-top:6px}
-.btn-green{background:#008000;color:white}
-.btn-orange{background:#ff6600;color:white}
-.btn-whatsapp{background:#25D366;color:white}
-.join{background:#111;color:white;padding:20px;text-align:center;margin:12px;border-radius:12px}
-.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);padding:20px;overflow:auto}
-.modal-content{background:white;padding:20px;border-radius:12px;max-width:500px;margin:auto}
-.modal-content input,.modal-content textarea{width:100%;padding:11px;margin:6px 0;border:1px solid #ddd;border-radius:8px}
-.close{float:right;font-size:22px;cursor:pointer}
+.card-body{padding:15px}
+.card-body h3{margin:0}
+.card-body p{color:#666;font-size:14px}
+.prod{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #eee;font-size:14px}
+.btn{display:block;background:#25D366;color:white;text-align:center;padding:12px;border-radius:10px;text-decoration:none;font-weight:bold;margin-top:10px}
 </style>
 </head>
 <body>
-
-<header>
-<h1>🇿🇲 ZED MARKET</h1>
-<p>Shop • Order • Book • Pay - All Zambia in One Link</p>
-<p style="font-size:12px">Customer View - You are seeing what customers see</p>
-</header>
-
-<div class="search">
-<input id="searchInput" placeholder="Search shop, product..." onkeyup="render()">
-</div>
-
+<header><h1>🛒 Zed Market</h1><p>Shop Zambia's Best Businesses - Order on WhatsApp</p></header>
+<div class="search"><input id="search" placeholder="Search shops, products..." oninput="render()"></div>
 <div class="cats" id="cats"></div>
-<div id="list"><p style="text-align:center">Loading shops...</p></div>
-
-<div class="join">
-<h2>Are You A Business?</h2>
-<p>Advertise for only <b style="color:#ffcc00">K250 / Month</b></p>
-<p>Pay via MTN MoMo to <b>0760602492</b> then click Join</p>
-<button class="btn btn-orange" onclick="openJoin()">JOIN NOW - K250/MONTH</button>
-</div>
-
-<div class="modal" id="orderModal">
-<div class="modal-content">
-<span class="close" onclick="closeModal('orderModal')">&times;</span>
-<h2 id="orderTitle">Order</h2>
-<input id="custName" placeholder="Your Full Name">
-<input id="custPhone" placeholder="Your Phone e.g 0977...">
-<input id="custQty" type="number" value="1">
-<textarea id="custNote" placeholder="Note e.g Delivery to Kitwe, Riverside"></textarea>
-<p><b>Payment:</b> MTN MoMo: <b>0760602492</b> or Cash on Delivery</p>
-<button class="btn btn-green" onclick="sendOrder()">SEND ORDER VIA WHATSAPP</button>
-</div>
-</div>
-
-<div class="modal" id="bookModal">
-<div class="modal-content">
-<span class="close" onclick="closeModal('bookModal')">&times;</span>
-<h2 id="bookTitle">Book Appointment</h2>
-<input id="bookName" placeholder="Your Full Name">
-<input id="bookPhone" placeholder="Your Phone">
-<input type="date" id="bookDate">
-<input type="time" id="bookTime">
-<textarea id="bookNote" placeholder="What do you want?"></textarea>
-<button class="btn btn-green" onclick="sendBooking()">SEND BOOKING VIA WHATSAPP</button>
-</div>
-</div>
-
-<div class="modal" id="joinModal">
-<div class="modal-content">
-<span class="close" onclick="closeModal('joinModal')">&times;</span>
-<h2>Join Zed Market - K250/Month</h2>
-<p>Step 1: Send <b>K250</b> to MTN MoMo <b>0760602492</b></p>
-<input id="bizName" placeholder="Company Name">
-<input id="bizCat" placeholder="Category e.g Salon, Boutique">
-<input id="bizPhone" placeholder="Your WhatsApp Number">
-<input id="bizLoc" placeholder="Location e.g Kitwe">
-<textarea id="bizDesc" placeholder="What do you sell?"></textarea>
-<button class="btn btn-orange" onclick="sendJoin()">SEND APPLICATION</button>
-</div>
-</div>
+<div class="grid" id="grid"></div>
 
 <script>
-let companies = [
-{ name:"Mamas Kitchen Kitwe", cat:"Food", loc:"Kitwe, Riverside", phone:"260760602492", img:"https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800", desc:"Best Nshima, Beef and T-bone. Fast delivery.", products:[{name:"Nshima + Beef", price:120},{name:"Fried Chicken + Chips", price:150}]},
-{ name:"Trendy Boutique", cat:"Boutique", loc:"Kitwe, Town Centre", phone:"260760602492", img:"https://images.unsplash.com/photo-1445205170230-053b83016050?w=800", desc:"Latest clothes, shoes and bags.", products:[{name:"Ladies Dress", price:350},{name:"Mens Sneakers", price:550}]},
-{ name:"Glow Salon and Spa", cat:"Salon", loc:"Kitwe, Nkana East", phone:"260760602492", img:"https://images.unsplash.com/photo-1560066984-138dadb4c035?w=800", desc:"Hair, Nails, Makeup and Massage.", products:[{name:"Hair Braiding", price:250},{name:"Manicure + Pedicure", price:180}]},
-{ name:"Tech Zone Zambia", cat:"Electronics", loc:"Lusaka, Cairo Road", phone:"260760602492", img:"https://images.unsplash.com/photo-1498049794561-7780e7231661?w=800", desc:"Phones, Laptops, Accessories.", products:[{name:"Samsung A15", price:3850},{name:"HP Laptop", price:9500}]},
-{ name:"The Great Investment", cat:"Boutique", loc:"Lusaka & Ndola", phone:"260776323133", img:"https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800", desc:"T-Shirts, Jeans, Dresses and Mens Shoes at good prices.", products:[{name:"T-Shirt", price:120},{name:"Denim Jeans", price:230},{name:"Dresses", price:200},{name:"Mens Shoes", price:250}]},
-let categories = ["All","Food","Boutique","Salon","Electronics"];
-let activeCat = "All";
-let currentCompany = 0;
-let currentProduct = 0;
-
+let companies=[
+{name:"Mamas Kitchen Kitwe",cat:"Food",loc:"Kitwe",phone:"260970123456",img:"https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800",desc:"Delicious Zambian meals, fresh and hot.",products:[{name:"Nshima + Beef",price:80},{name:"Nshima + Chicken",price:90}]},
+{name:"Trendy Boutique",cat:"Boutique",loc:"Lusaka",phone:"260977000000",img:"https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800",desc:"Latest fashion for ladies - Mirriam Boutique",products:[{name:"Dresses",price:200},{name:"Tops",price:120}]},
+{name:"Glow Salon and Spa",cat:"Salon",loc:"Lusaka",phone:"260977111111",img:"https://images.unsplash.com/photo-1560066984-138dadb4c035?w=800",desc:"Hair, nails and beauty treatments.",products:[{name:"Braiding",price:250},{name:"Manicure",price:100}]},
+{name:"Tech Zone Zambia",cat:"Electronics",loc:"Lusaka, Cairo Road",phone:"260760602492",img:"https://images.unsplash.com/photo-1498049794561-7780e7231661?w=800",desc:"Laptops, phones and accessories.",products:[{name:"Laptop",price:9500},{name:"Phone",price:3500}]},
+{name:"The Great Investment",cat:"Boutique",loc:"Lusaka & Ndola",phone:"260776323133",img:"https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800",desc:"T-Shirts, Jeans, Dresses and Mens Shoes at good prices.",products:[{name:"T-Shirt",price:120},{name:"Denim Jeans",price:230},{name:"Dresses",price:200},{name:"Mens Shoes",price:250}]}
+];
+let cats=["All","Food","Boutique","Salon","Electronics"];
+let activeCat="All";
 function renderCats(){
-  document.getElementById('cats').innerHTML = categories.map(c=>`<button class="${c===activeCat?'active':''}" onclick="setCat('${c}')">${c}</button>`).join('');
+document.getElementById("cats").innerHTML=cats.map(c=>`<button class="${c===activeCat?'active':''}" onclick="setCat('${c}')">${c}</button>`).join("");
 }
-function setCat(c){ activeCat=c; renderCats(); render(); }
+function setCat(c){activeCat=c;renderCats();render();}
 function render(){
-  let q = document.getElementById('searchInput').value.toLowerCase();
-  let html = "";
-  companies.forEach((comp, i)=>{
-    if(activeCat!=="All" && comp.cat!==activeCat) return;
-    if(q && !comp.name.toLowerCase().includes(q) && !comp.cat.toLowerCase().includes(q)) return;
-    let prodHtml = comp.products.map((p, pi)=>{
-      return `<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #eee"><span>${p.name}</span><b>K${p.price}</b></div><button class="btn btn-green" onclick="openOrder(${i},${pi})">Order ${p.name} - K${p.price}</button>`;
-    }).join('');
-    html += `<div class="card"><img src="${comp.img}"><div class="card-body"><span class="badge">${comp.cat}</span> <span>📍 ${comp.loc}</span><h3>${comp.name}</h3><p>${comp.desc}</p>${prodHtml}<button class="btn btn-orange" onclick="openBook(${i})">📅 Book Appointment</button><button class="btn btn-whatsapp" onclick="window.open('https://wa.me/${comp.phone}','_blank')">💬 Chat on WhatsApp</button></div></div>`;
-  });
-  document.getElementById('list').innerHTML = html;
+let q=document.getElementById("search").value.toLowerCase();
+let list=companies.filter(c=>(activeCat==="All"||c.cat===activeCat)&&(c.name.toLowerCase().includes(q)||c.loc.toLowerCase().includes(q)));
+document.getElementById("grid").innerHTML=list.map(c=>`
+<div class="card">
+<img src="${c.img}">
+<div class="card-body">
+<h3>${c.name}</h3>
+<p>📍 ${c.loc} | ${c.cat}</p>
+<p>${c.desc}</p>
+${c.products.map(p=>`<div class="prod"><span>${p.name}</span><b>K${p.price}</b></div>`).join("")}
+<a class="btn" href="https://wa.me/${c.phone}?text=Hi%20${encodeURIComponent(c.name)}!%20I%20found%20you%20on%20Zed%20Market.">💬 Order on WhatsApp</a>
+</div></div>`).join("")||"<p style='text-align:center'>No shops found</p>";
 }
-function openOrder(i, pi){ currentCompany=i; currentProduct=pi; let p=companies[i].products[pi]; document.getElementById('orderTitle').innerText = "Order: "+p.name+" - K"+p.price; document.getElementById('orderModal').style.display='block'; }
-function openBook(i){ currentCompany=i; document.getElementById('bookTitle').innerText = "Book: "+companies[i].name; document.getElementById('bookModal').style.display='block'; }
-function openJoin(){ document.getElementById('joinModal').style.display='block'; }
-function closeModal(id){ document.getElementById(id).style.display='none'; }
-function sendOrder(){
-  let comp = companies[currentCompany]; let p = comp.products[currentProduct];
-  let name = document.getElementById('custName').value; let phone = document.getElementById('custPhone').value; let qty = document.getElementById('custQty').value; let note = document.getElementById('custNote').value; let total = p.price * qty;
-  let msg = "Hello "+comp.name+", I want to ORDER from Zed Market: Product: "+p.name+" Price: K"+p.price+" Qty: "+qty+" Total: K"+total+" Name: "+name+" Phone: "+phone+" Note: "+note+" Payment: MoMo 0760602492 / Cash";
-  window.open("https://wa.me/"+comp.phone+"?text="+encodeURIComponent(msg),'_blank'); closeModal('orderModal');
-}
-function sendBooking(){
-  let comp = companies[currentCompany]; let name=document.getElementById('bookName').value; let phone=document.getElementById('bookPhone').value; let date=document.getElementById('bookDate').value; let time=document.getElementById('bookTime').value; let note=document.getElementById('bookNote').value;
-  let msg = "Hello "+comp.name+", I want to BOOK via Zed Market: Name: "+name+" Phone: "+phone+" Date: "+date+" Time: "+time+" Service: "+note;
-  window.open("https://wa.me/"+comp.phone+"?text="+encodeURIComponent(msg),'_blank'); closeModal('bookModal');
-}
-function sendJoin(){
-  let biz=document.getElementById('bizName').value; let cat=document.getElementById('bizCat').value; let phone=document.getElementById('bizPhone').value; let loc=document.getElementById('bizLoc').value; let desc=document.getElementById('bizDesc').value;
-  let msg = "Hello Zed Market, I want to JOIN: Company: "+biz+" Category: "+cat+" WhatsApp: "+phone+" Location: "+loc+" Description: "+desc+" I have sent K250 to 0760602492";
-  window.open("https://wa.me/260760602492?text="+encodeURIComponent(msg),'_blank'); closeModal('joinModal');
-}
-renderCats(); render();
+renderCats();render();
 </script>
-</body>
-</html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Snake</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <canvas id="canvas"></canvas>
-  <script src="render.js"></script><!-- defines canvas, ctx, draw() -->
-  <script src="input.js"></script><!-- attaches keyboard + touch listeners -->
-  <script src="game.js"></script> <!-- state, loop, boot -->
-
 </body>
 </html>
