@@ -6,60 +6,53 @@
 <style>
 body{font-family:Arial;margin:0;background:#f5f5f5}
 header{background:black;color:white;text-align:center;padding:20px}
-header h1{margin:0}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px}
-.card{background:white;border-radius:12px;overflow:hidden}
-.card img{width:100%;height:160px;object-fit:cover}
+.card{background:white;border-radius:12px;overflow:hidden;cursor:pointer}
+.card img{width:100%;height:170px;object-fit:cover}
 .card div{padding:10px}
-input{width:90%;padding:12px;border-radius:20px;border:1px solid #ddd;margin:10px}
-.btn{display:block;background:#25D366;color:white;text-align:center;padding:11px;margin:10px;border-radius:8px;text-decoration:none;font-weight:bold}
-.price{color:#e60000;font-weight:bold;font-size:18px}
+.btn{display:block;background:#25D366;color:white;text-align:center;padding:14px;margin:10px;border-radius:10px;text-decoration:none;font-weight:bold;font-size:16px}
+.price{color:#e60000;font-weight:bold;font-size:20px}
+#modal{position:fixed;top:0;left:0;right:0;bottom:0;background:white;overflow-y:auto;display:none;z-index:99;padding:15px;padding-bottom:30px}
+.pcard{background:#f9f9f9;border-radius:12px;overflow:hidden;margin-bottom:15px;padding-bottom:10px}
+.pcard img{width:100%;height:320px;object-fit:cover}
+.close{background:black;color:white;border:none;padding:10px 18px;border-radius:20px;font-size:16px}
 </style>
 </head>
 <body>
-<header>
-<h1>🛒 Zed Market</h1>
-<p>Shop Zambia's Best Businesses - Order on WhatsApp</p>
-</header>
-<input placeholder="Search shops, products...">
-
+<header><h1>🛒 Zed Market</h1><p>Tap a shop to see everything in stock</p></header>
 <div class="grid" id="grid"></div>
-
-<!-- GREAT INVESTMENT - ALL PHOTOS ON MAIN PAGE -->
-<div style="padding:12px">
-<h2 style="background:black;color:white;padding:12px;border-radius:10px">👗 The Great Investment - Lusaka & Ndola</h2>
-<p>All clothes below - Order on WhatsApp: 260776323133</p>
-
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
-
-<div class="card"><img src="great1.jpg"><div><b>Mint Lacoste Shirt + Formal Trouser</b><p>Men's Set</p><p class="price">K450</p><a class="btn" href="https://wa.me/260760602492?text=Hi, I want Mint Lacoste Set - K450">Order on WhatsApp</a></div></div>
-
-<div class="card"><img src="great2.jpg"><div><b>Zara Short Sleeve Shirts - 5 Colours</b><p>Light Blue, Navy, Grey, Black, Brown</p><p class="price">K350</p><a class="btn" href="https://wa.me/260760602492?text=Hi, I want Zara Shirts - K350">Order on WhatsApp</a></div></div>
-
-<div class="card"><img src="great3.jpg"><div><b>Red Tiered Shirt Dress</b><p>Ladies</p><p class="price">K400</p><a class="btn" href="https://wa.me/260760602492?text=Hi, I want Red Tiered Dress - K400">Order on WhatsApp</a></div></div>
-
-<div class="card"><img src="great4.jpg"><div><b>Floral Wrap Dress - Navy / Pink</b><p>Ladies - Elegant</p><p class="price">K400</p><a class="btn" href="https://wa.me/260760602492?text=Hi, I want Floral Wrap Dress - K400">Order on WhatsApp</a></div></div>
-
-<div class="card"><img src="great5.jpg"><div><b>Navy Chain Pattern Dress</b><p>Ladies - With Belt</p><p class="price">K420</p><a class="btn" href="https://wa.me/260760602492?text=Hi, I want Navy Chain Dress - K420">Order on WhatsApp</a></div></div>
-
-<div class="card"><img src="great6.jpg"><div><b>Navy Gold Chain Dress</b><p>Ladies - Premium</p><p class="price">K420</p><a class="btn" href="https://wa.me/260760602492?text=Hi, I want Navy Gold Chain Dress - K420">Order on WhatsApp</a></div></div>
-
-<div class="card"><img src="great7.jpg"><div><b>Mustard Yellow Shirt Dress</b><p>Ladies - Beach / Casual</p><p class="price">K400</p><a class="btn" href="https://wa.me/260760602492?text=Hi, I want Mustard Yellow Dress - K400">Order on WhatsApp</a></div></div>
-
-</div>
-</div>
-
+<div id="modal"></div>
 <script>
 let companies=[
-{name:"Mamas Kitchen Kitwe",cat:"Food",loc:"Kitwe",phone:"260970123456",img:"https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800",desc:"Delicious Zambian meals, fresh and hot.",products:[{name:"Nshima + Beef",price:80},{name:"Nshima + Chicken",price:90}]},
-{name:"Trendy Boutique",cat:"Boutique",loc:"Lusaka",phone:"260956998430",img:"https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800",desc:"Latest fashion for ladies - Mirriam Boutique",products:[{name:"Dresses",price:200},{name:"Tops",price:120}]},
-{name:"Glow Salon and Spa",cat:"Salon",loc:"Lusaka",phone:"260977111111",img:"https://images.unsplash.com/photo-1560066984-138dadb4c035?w=800",desc:"Hair, nails and beauty treatments.",products:[{name:"Braiding",price:250},{name:"Manicure",price:100}]},
-{name:"Tech Zone Zambia",cat:"Electronics",loc:"Lusaka, Cairo Road",phone:"260760602492",img:"https://images.unsplash.com/photo-1498049797456-7780e7231661?w=800",desc:"Laptops, phones and accessories.",products:[{name:"Laptop",price:9500},{name:"Phone",price:3500}]},
-{name:"The Great Investment",cat:"Boutique",loc:"Lusaka & Ndola",phone:"260776323133",img:"https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800",desc:"T-Shirts, Jeans, Dresses and Mens Shoes at good prices.",products:[{name:"T-Shirt",price:120},{name:"Denim Jeans",price:230},{name:"Dresses",price:200},{name:"Mens Shoes",price:250}]},
-{name:"Avra (wear your aura)",cat:"Boutique",loc:"Mufulira",phone:"260760602492",img:"https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=800",desc:"Wear Your Aura",products:[{name:"Dresses",price:200}]}
+{name:"Mamas Kitchen Kitwe",cat:"Food",loc:"Kitwe",phone:"260970123456",img:"https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800",desc:"Delicious Zambian meals, fresh and hot.",products:[{name:"Nshima + Beef",price:80,img:"https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800"},{name:"Nshima + Chicken",price:90,img:"https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800"}]},
+{name:"Trendy Boutique",cat:"Boutique",loc:"Lusaka",phone:"260956998430",img:"https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800",desc:"Latest fashion for ladies",products:[{name:"Dresses",price:150,img:"https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=800"},{name:"Tops",price:120,img:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=800"}]},
+{name:"Glow Salon and Spa",cat:"Salon",loc:"Lusaka",phone:"260977111111",img:"https://images.unsplash.com/photo-1560066984-138dadb4c035?w=800",desc:"Hair, nails and beauty",products:[{name:"Braiding",price:250,img:"https://images.unsplash.com/photo-1560066984-138dadb4c035?w=800"},{name:"Manicure",price:100,img:"https://images.unsplash.com/photo-1604654894610-df63bc536371?w=800"}]},
+{name:"Tech Zone Zambia",cat:"Electronics",loc:"Lusaka, Cairo Road",phone:"260760602492",img:"https://images.unsplash.com/photo-1498049797456-7780e7231661?w=800",desc:"Laptops, phones and accessories.",products:[{name:"Laptop",price:9500,img:"https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=800"},{name:"Phone",price:3500,img:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=800"}]},
+{name:"The Great Investment",cat:"Boutique",loc:"Lusaka & Ndola",phone:"260776323133",img:"great1.jpg",desc:"T-Shirts, Jeans, Dresses and Mens Shoes at good prices.",products:[
+{name:"Mint Lacoste Shirt + Formal Trouser - Combo",price:350,img:"great1.jpg"},
+{name:"Zara Short Sleeve Shirts / T-Shirt - 5 Colours",price:250,img:"great2.jpg"},
+{name:"Red Tiered Shirt Dress - Ladies",price:150,img:"great3.jpg"},
+{name:"Floral Wrap Dress - Navy / Pink",price:150,img:"great4.jpg"},
+{name:"Navy Chain Pattern Dress - With Belt",price:150,img:"great5.jpg"},
+{name:"Navy Gold Chain Dress - Premium",price:150,img:"great6.jpg"},
+{name:"Mustard Yellow Shirt Dress",price:150,img:"great7.jpg"}
+]},
+{name:"Avra (wear your aura)",cat:"Boutique",loc:"Mufulira",phone:"260760602492",img:"https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=800",desc:"Wear Your Aura",products:[{name:"Dresses",price:150,img:"https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=800"}]}
 ];
 let grid=document.getElementById("grid");
-grid.innerHTML=companies.map(c=>`<div class="card"><img src="${c.img}"><div><b>${c.name}</b><p>${c.cat} - ${c.loc}</p><p>${c.desc}</p><a class="btn" href="https://wa.me/${c.phone}">Order on WhatsApp</a></div></div>`).join("");
+let modal=document.getElementById("modal");
+function showShops(){
+grid.innerHTML=companies.map((c,i)=>`<div class="card" onclick="openShop(${i})"><img src="${c.img}"><div><b>${c.name}</b><p>${c.cat} - ${c.loc}</p><p>${c.desc}</p><p style="color:green">Tap to see all stock →</p></div></div>`).join("");
+}
+function openShop(i){
+let c=companies[i];
+let prods=c.products.map(p=>`<div class="pcard"><img src="${p.img}"><div style="padding:0 12px"><h3>${p.name}</h3><p class="price">K${p.price}</p></div></div>`).join("");
+modal.style.display="block";
+modal.innerHTML=`<button class="close" onclick="closeShop()">← Back to Zed Market</button><h1>${c.name}</h1><p>${c.cat} - ${c.loc}</p><p>${c.desc}</p><h2>All Stock (${c.products.length} items):</h2>${prods}<a class="btn" href="https://wa.me/${c.phone}?text=Hi, I want to order from ${encodeURIComponent(c.name)}">Order on WhatsApp - ${c.phone}</a><button class="close" onclick="closeShop()" style="width:100%;margin-top:10px">← Back</button>`;
+window.scrollTo(0,0);
+}
+function closeShop(){modal.style.display="none";window.scrollTo(0,0);}
+showShops();
 </script>
 </body>
 </html>
