@@ -7,7 +7,7 @@
 body{font-family:Arial;margin:0;background:#f5f5f5}
 header{background:black;color:white;text-align:center;padding:20px}
 .advertise{background:#FFC107;color:black;text-align:center;padding:15px}
-.advertise a{background:black;color:white;padding:12px 20px;border-radius:25px;text-decoration:none;font-weight:bold;display:inline-block;margin-top:8px}
+.advertise button{background:black;color:white;padding:12px 20px;border-radius:25px;border:none;font-weight:bold;font-size:16px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px}
 .card{background:white;border-radius:12px;overflow:hidden;cursor:pointer}
 .card img{width:100%;height:170px;object-fit:cover}
@@ -18,6 +18,10 @@ header{background:black;color:white;text-align:center;padding:20px}
 .pcard{background:#f9f9f9;border-radius:12px;overflow:hidden;margin-bottom:15px;padding-bottom:10px}
 .pcard img{width:100%;height:320px;object-fit:cover}
 .close{background:black;color:white;border:none;padding:10px 18px;border-radius:20px;font-size:16px}
+input,select,textarea{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:10px;font-size:16px;box-sizing:border-box}
+label{font-weight:bold}
+.fee{background:#e8f5e9;border:2px solid #25D366;padding:12px;border-radius:10px;text-align:center;font-size:18px}
+.pay{background:#fff3cd;border:2px solid #FFC107;padding:12px;border-radius:10px}
 </style>
 </head>
 <body>
@@ -25,8 +29,8 @@ header{background:black;color:white;text-align:center;padding:20px}
 
 <div class="advertise">
 <b>📢 Own a Business? Get More Customers!</b><br>
-Advertise your shop on Zed Market<br>
-<a href="https://wa.me/260760602492?text=Hi%20Zed%20Market%2C%20I%20want%20to%20advertise%20my%20business%20on%20Zed%20Market">📢 ADVERTISE YOUR BUSINESS HERE</a>
+Advertise on Zed Market - <b>Only K100 / Month</b><br><br>
+<button onclick="openAdvertise()">📢 ADVERTISE YOUR BUSINESS HERE</button>
 </div>
 
 <div class="grid" id="grid"></div>
@@ -70,6 +74,56 @@ modal.innerHTML=`<button class="close" onclick="closeShop()">← Back to Zed Mar
 window.scrollTo(0,0);
 }
 function closeShop(){modal.style.display="none";window.scrollTo(0,0);}
+function openAdvertise(){
+modal.style.display="block";
+modal.innerHTML=`
+<button class="close" onclick="closeShop()">← Back</button>
+<h1>📢 Advertise on Zed Market</h1>
+<div class="fee">💰 Advertising Fee: <b>K100 PER MONTH</b><br><span style="font-size:14px">Pay BEFORE your business is added. Renew every month to stay listed.</span></div>
+<br>
+<div class="pay">
+<b>STEP 1 - PAY K100 FIRST:</b><br><br>
+📱 <b>MTN MoMo:</b> 0760 602 482 - Sakala Paul<br>
+📱 <b>Airtel Money:</b> 0777 966 166 - Sakala Paul<br><br>
+Send <b>K100</b> and keep your Transaction ID / Screenshot.<br>
+<span style="font-size:14px">⚠️ No payment = No listing. If you don't renew next month, your shop will be removed.</span>
+</div>
+<br>
+<b>STEP 2 - FILL THIS FORM:</b>
+<label>Business Name *</label><input id="f_name" placeholder="e.g. Avra Boutique">
+<label>Your Name *</label><input id="f_owner" placeholder="Your full name">
+<label>Your WhatsApp Number *</label><input id="f_phone" placeholder="e.g. 0977 123 456">
+<label>Location / Town *</label><input id="f_loc" placeholder="e.g. Lusaka, Kitwe">
+<label>What do you sell? *</label>
+<select id="f_cat"><option>Boutique / Fashion</option><option>Food</option><option>Salon / Beauty</option><option>Electronics</option><option>Other</option></select>
+<label>Your Products + Prices *</label>
+<textarea id="f_prods" rows="5" placeholder="Example:&#10;Track Suit - K550&#10;Caps - K100&#10;Tote Bags - K130"></textarea>
+<label>Short Description</label>
+<textarea id="f_desc" rows="3" placeholder="e.g. We sell quality clothes..."></textarea>
+<label>Payment Transaction ID *</label><input id="f_txn" placeholder="e.g. PP123456789 - from your MoMo SMS">
+<label>How did you pay? *</label>
+<select id="f_pay"><option>MTN MoMo - 0760 602 482</option><option>Airtel Money - 0777 966 166</option></select>
+<p style="background:#fff3cd;padding:10px;border-radius:10px">📸 <b>STEP 3 - PHOTOS:</b> After you tap SEND, WhatsApp will open. Please ATTACH:<br>1. Your PRODUCT PHOTOS<br>2. Your PAYMENT SCREENSHOT<br>Tap + / paperclip in WhatsApp to attach.</p>
+<p style="color:red;font-weight:bold">⚠️ Your business will ONLY be added AFTER we confirm your K100 payment.</p>
+<button class="btn" onclick="sendAdvertise()" style="border:none;width:100%">✅ I HAVE PAID K100 - SEND APPLICATION</button>
+<button class="close" onclick="closeShop()" style="width:100%;margin-top:10px">← Cancel</button>
+`;
+window.scrollTo(0,0);
+}
+function sendAdvertise(){
+let n=document.getElementById("f_name").value;
+let o=document.getElementById("f_owner").value;
+let p=document.getElementById("f_phone").value;
+let l=document.getElementById("f_loc").value;
+let c=document.getElementById("f_cat").value;
+let pr=document.getElementById("f_prods").value;
+let d=document.getElementById("f_desc").value;
+let txn=document.getElementById("f_txn").value;
+let pay=document.getElementById("f_pay").value;
+if(!n||!o||!p||!l||!pr||!txn){alert("Please fill all * fields including Transaction ID. You must pay K100 first.");return;}
+let msg="NEW PAID ADVERTISE APPLICATION - ZED MARKET%0A%0A"+"Business: "+encodeURIComponent(n)+"%0A"+"Owner: "+encodeURIComponent(o)+"%0A"+"Phone: "+encodeURIComponent(p)+"%0A"+"Location: "+encodeURIComponent(l)+"%0A"+"Category: "+encodeURIComponent(c)+"%0A"+"Description: "+encodeURIComponent(d)+"%0A%0A"+"PAYMENT: K100 PER MONTH PAID%0A"+"Method: "+encodeURIComponent(pay)+"%0A"+"Transaction ID: "+encodeURIComponent(txn)+"%0A%0A"+"PRODUCTS + PRICES:%0A"+encodeURIComponent(pr)+"%0A%0A"+"I have paid K100. I will attach my product photos + payment screenshot next.";
+window.open("https://wa.me/260760602492?text="+msg,"_blank");
+}
 showShops();
 </script>
 </body>
