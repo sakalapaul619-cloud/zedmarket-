@@ -5,23 +5,35 @@
 <title>Zed Market</title>
 <style>
 body{font-family:Arial;margin:0;background:#f5f5f5}
-header{background:black;color:white;text-align:center;padding:20px}
-.advertise{background:#FFC107;color:black;text-align:center;padding:15px}
-.advertise button{background:black;color:white;padding:12px 20px;border-radius:25px;border:none;font-weight:bold;font-size:16px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px}
-.card{background:white;border-radius:12px;overflow:hidden;cursor:pointer}
-.card img{width:100%;height:170px;object-fit:cover}
-.card div{padding:10px}
-.btn{display:block;background:#25D366;color:white;text-align:center;padding:14px;margin:10px;border-radius:10px;text-decoration:none;font-weight:bold;font-size:16px}
+header{background:black;color:white;text-align:center;padding:30px 15px}
+header h1{font-size:36px;margin:0}
+header p{font-size:18px}
+.advertise{background:#FFC107;color:black;text-align:center;padding:20px;max-width:1100px;margin:15px auto;border-radius:12px}
+.advertise button{background:black;color:white;padding:14px 24px;border-radius:25px;border:none;font-weight:bold;font-size:17px;cursor:pointer}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px;max-width:1100px;margin:0 auto}
+.card{background:white;border-radius:14px;overflow:hidden;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,0.1)}
+.card img{width:100%;height:180px;object-fit:cover}
+.card div{padding:12px}
+.card b{font-size:17px}
+.btn{display:block;background:#25D366;color:white;text-align:center;padding:16px;margin:10px;border-radius:10px;text-decoration:none;font-weight:bold;font-size:17px}
 .price{color:#e60000;font-weight:bold;font-size:20px}
-#modal{position:fixed;top:0;left:0;right:0;bottom:0;background:white;overflow-y:auto;display:none;z-index:99;padding:15px;padding-bottom:30px}
-.pcard{background:#f9f9f9;border-radius:12px;overflow:hidden;margin-bottom:15px;padding-bottom:10px}
-.pcard img{width:100%;height:320px;object-fit:cover}
-.close{background:black;color:white;border:none;padding:10px 18px;border-radius:20px;font-size:16px}
-input,select,textarea{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:10px;font-size:16px;box-sizing:border-box}
+#modal{position:fixed;top:0;left:0;right:0;bottom:0;background:white;overflow-y:auto;display:none;z-index:99;padding:20px;padding-bottom:30px}
+.pcard{background:#f9f9f9;border-radius:14px;overflow:hidden;margin-bottom:18px;padding-bottom:10px;max-width:700px;margin-left:auto;margin-right:auto}
+.pcard img{width:100%;height:420px;object-fit:cover}
+.close{background:black;color:white;border:none;padding:12px 20px;border-radius:20px;font-size:16px;cursor:pointer}
+input,select,textarea{width:100%;padding:13px;margin:8px 0;border:1px solid #ccc;border-radius:10px;font-size:16px;box-sizing:border-box}
 label{font-weight:bold}
-.fee{background:#e8f5e9;border:2px solid #25D366;padding:12px;border-radius:10px;text-align:center;font-size:18px}
-.pay{background:#fff3cd;border:2px solid #FFC107;padding:12px;border-radius:10px}
+.fee{background:#e8f5e9;border:2px solid #25D366;padding:14px;border-radius:10px;text-align:center;font-size:18px}
+.pay{background:#fff3cd;border:2px solid #FFC107;padding:14px;border-radius:10px}
+/* LAPTOP / DESKTOP FIX */
+@media(min-width:768px){
+header h1{font-size:48px}
+.grid{grid-template-columns:1fr 1fr 1fr 1fr;gap:20px;padding:20px}
+.card img{height:230px}
+.card div{padding:16px}
+#modal{padding:30px 80px}
+.pcard img{height:500px}
+}
 </style>
 </head>
 <body>
@@ -35,10 +47,10 @@ Advertise on Zed Market - <b>Only K100 / Month</b><br><br>
 <div id="modal"></div>
 <script>
 let companies=[
-{name:"Mamas Kitchen Kitwe",cat:"Food",loc:"Kitwe",phone:"260970123456",img:"https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800",desc:"Delicious Zambian meals, fresh and hot.",products:[{name:"Nshima + Beef",price:80,img:"https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800"},{name:"Nshima + Chicken",price:90,img:"https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800"}]},
-{name:"Trendy Boutique",cat:"Boutique",loc:"Lusaka",phone:"260956998430",img:"https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800",desc:"Latest fashion for ladies",products:[{name:"Dresses",price:150,img:"https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=800"},{name:"Tops",price:120,img:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=800"}]},
-{name:"Glow Salon and Spa",cat:"Salon",loc:"Lusaka",phone:"260977111111",img:"https://images.unsplash.com/photo-1560066984-138dadb4c035?w=800",desc:"Hair, nails and beauty",products:[{name:"Braiding",price:250,img:"https://images.unsplash.com/photo-1560066984-138dadb4c035?w=800"},{name:"Manicure",price:100,img:"https://images.unsplash.com/photo-1604654894610-df63bc536371?w=800"}]},
-{name:"Tech Zone Zambia",cat:"Electronics",loc:"Lusaka, Cairo Road",phone:"260760602492",img:"https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=800",desc:"Laptops, phones and accessories.",products:[{name:"Laptop",price:9500,img:"https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=800"},{name:"Phone",price:3500,img:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=800"}]},
+{name:"Mamas Kitchen Kitwe",cat:"Food",loc:"Kitwe",phone:"260970123456",img:"https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1200",desc:"Delicious Zambian meals, fresh and hot.",products:[{name:"Nshima + Beef",price:80,img:"https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1200"},{name:"Nshima + Chicken",price:90,img:"https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=1200"}]},
+{name:"Trendy Boutique",cat:"Boutique",loc:"Lusaka",phone:"260956998430",img:"https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200",desc:"Latest fashion for ladies",products:[{name:"Dresses",price:150,img:"https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=1200"},{name:"Tops",price:120,img:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=1200"}]},
+{name:"Glow Salon and Spa",cat:"Salon",loc:"Lusaka",phone:"260977111111",img:"https://images.unsplash.com/photo-1560066984-138dadb4c035?w=1200",desc:"Hair, nails and beauty",products:[{name:"Braiding",price:250,img:"https://images.unsplash.com/photo-1560066984-138dadb4c035?w=1200"},{name:"Manicure",price:100,img:"https://images.unsplash.com/photo-1604654894610-df63bc536371?w=1200"}]},
+{name:"Tech Zone Zambia",cat:"Electronics",loc:"Lusaka, Cairo Road",phone:"260760602492",img:"https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=1200",desc:"Laptops, phones and accessories.",products:[{name:"Laptop",price:9500,img:"https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=1200"},{name:"Phone",price:3500,img:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=1200"}]},
 {name:"The Great Investment",cat:"Boutique",loc:"Lusaka & Ndola",phone:"260776323133",img:"great1.jpg",desc:"T-Shirts, Jeans, Dresses and Mens Shoes at good prices.",products:[
 {name:"Mint Lacoste Shirt + Formal Trouser - Combo",price:350,img:"great1.jpg"},
 {name:"Zara Short Sleeve Shirts / T-Shirt - 5 Colours",price:250,img:"great2.jpg"},
@@ -66,7 +78,7 @@ grid.innerHTML=companies.map((c,i)=>`<div class="card" onclick="openShop(${i})">
 }
 function openShop(i){
 let c=companies[i];
-let prods=c.products.map(p=>`<div class="pcard"><img src="${p.img}"><div style="padding:0 12px"><h3>${p.name}</h3><p class="price">K${p.price}</p></div></div>`).join("");
+let prods=c.products.map(p=>`<div class="pcard"><img src="${p.img}"><div style="padding:0 14px"><h3>${p.name}</h3><p class="price">K${p.price}</p></div></div>`).join("");
 modal.style.display="block";
 modal.innerHTML=`<button class="close" onclick="closeShop()">← Back to Zed Market</button><h1>${c.name}</h1><p>${c.cat} - ${c.loc}</p><p>${c.desc}</p><h2>All Stock (${c.products.length} items):</h2>${prods}<a class="btn" href="https://wa.me/${c.phone}?text=Hi, I want to order from ${encodeURIComponent(c.name)}">Order on WhatsApp - ${c.phone}</a><button class="close" onclick="closeShop()" style="width:100%;margin-top:10px">← Back</button>`;
 window.scrollTo(0,0);
